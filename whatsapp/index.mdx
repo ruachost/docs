@@ -57,6 +57,10 @@ All WhatsApp endpoints use the following route prefix:
 Messages must use a template already associated with the authenticated WhatsApp Business Account. A template that is pending or rejected cannot be sent.
 </Warning>
 
+## SMS fallback
+
+If a WhatsApp message fails, the platform can automatically resend it to the same recipient as SMS. Configure this once in the dashboard; no change to your API requests is needed. See [SMS Fallback](/whatsapp/sms-fallback). Carousel template messages do not fall back to SMS.
+
 ## Naming conventions
 
 Request field names are case-sensitive. In particular, the API contract spells the recipient field `RecieverNumber`. Use that spelling exactly, even though `ReceiverNumber` is the conventional English spelling.

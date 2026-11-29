@@ -138,6 +138,12 @@
             ]
           },
           {
+            "group": "Delivery & Fallback",
+            "pages": [
+              "whatsapp/sms-fallback"
+            ]
+          },
+          {
             "group": "Errors",
             "pages": [
               "whatsapp/error-codes"
