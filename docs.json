@@ -12,11 +12,12 @@
     "tabs": [
       {
         "tab": "Getting Started",
-        "groups": [
+        "pages": [
+          "index",
           {
             "group": "SMS API",
             "pages": [
-              "index"
+              "sms"
             ]
           },
           {

@@ -1,0 +1,93 @@
+---
+title: "SMS API"
+description: "Send SMS, manage sender IDs, contact groups and templates, and track delivery"
+sidebarTitle: "Overview"
+---
+
+The Ruach SMS API is a REST API for sending single and bulk SMS over Ruach's direct mobile network interconnects. Use it to send messages, manage the sender IDs, contact groups and templates on your account, and track delivery.
+
+## Base URL
+
+```text
+https://app.notify.ng/api/v2/
+```
+
+Every request includes your `ApiKey` and `ClientId`, as URL parameters on GET requests or in the body on POST and PUT requests. See [Authentication](/api-reference/authentication).
+
+## Quick start
+
+<Steps>
+  <Step title="Check your balance">
+    Confirm your credentials work and you have credit.
+
+    ```bash
+    curl -X GET "https://app.notify.ng/api/v2/Balance?ApiKey=YOUR_API_KEY&ClientId=YOUR_CLIENT_ID"
+    ```
+  </Step>
+  <Step title="Send your first SMS">
+    Use an approved sender ID and a recipient number in international format.
+
+    ```bash
+    curl -X POST "https://app.notify.ng/api/v2/SendSMS" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "ApiKey": "YOUR_API_KEY",
+        "ClientId": "YOUR_CLIENT_ID",
+        "SenderId": "YOUR_SENDER_ID",
+        "Message": "Hello from Ruach",
+        "MobileNumbers": "2348012345678"
+      }'
+    ```
+  </Step>
+  <Step title="Check delivery status">
+    Use the message ID returned by the send request.
+
+    ```bash
+    curl -X GET "https://app.notify.ng/api/v2/MessageStatus?ApiKey=YOUR_API_KEY&ClientId=YOUR_CLIENT_ID&MessageId=MESSAGE_ID"
+    ```
+  </Step>
+</Steps>
+
+## What you can do
+
+<Columns cols={2}>
+  <Card title="Send SMS" icon="paper-plane" href="/api-reference/sms/send-sms-post">
+    Send single or bulk messages with GET or POST.
+  </Card>
+
+  <Card title="Track messages" icon="magnifying-glass" href="/api-reference/sms/get-message-status">
+    Look up message status and list sent messages.
+  </Card>
+
+  <Card title="Sender IDs" icon="id-badge" href="/api-reference/sender-ids/get-sender-ids">
+    List, create, update and delete the sender IDs on your account.
+  </Card>
+
+  <Card title="Contact groups" icon="users" href="/api-reference/groups/get-groups">
+    Organize recipients into groups and sub-groups.
+  </Card>
+
+  <Card title="Templates" icon="file-lines" href="/api-reference/templates/get-templates">
+    Save reusable message templates.
+  </Card>
+
+  <Card title="Credit balance" icon="wallet" href="/api-reference/credit-balance">
+    Check your account balance.
+  </Card>
+</Columns>
+
+## Delivery and errors
+
+<Columns cols={2}>
+  <Card title="Delivery reports" icon="chart-line" href="/api-reference/webhooks/delivery-reports">
+    Receive delivery status updates on your webhook.
+  </Card>
+
+  <Card title="Error codes" icon="triangle-exclamation" href="/api-reference/error-codes">
+    API error codes and standard SMPP error codes.
+  </Card>
+</Columns>
+
+<Tip>
+  Prefer the dashboard? The [Dashboard walkthrough](/dashboard-walkthrough) covers composing, scheduling and reporting on SMS campaigns without code.
+</Tip>
