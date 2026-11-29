@@ -1,0 +1,174 @@
+---
+title: "Ruach Developer Docs"
+sidebarTitle: "Overview"
+description: "Build SMS, WhatsApp, email and USSD messaging into your applications on a licensed Nigerian carrier network"
+---
+
+Ruach Networks is a licensed telecommunications carrier with direct mobile network interconnects. Our APIs give your applications carrier-grade messaging on the same platform you use in the dashboard at [app.notify.ng](https://app.notify.ng).
+
+## Choose a product
+
+<Columns cols={2}>
+  <Card title="SMS API" icon="message" href="/sms">
+    Send single and bulk SMS, manage sender IDs, contact groups and templates, and track delivery.
+  </Card>
+
+  <Card title="WhatsApp API" icon="whatsapp" href="/whatsapp">
+    Send approved WhatsApp templates with personalized text, media, locations and carousel cards.
+  </Card>
+
+  <Card title="Email (SMTP)" icon="envelope" href="/smtp">
+    Send transactional and campaign email over standard SMTP with isolated sender reputation.
+  </Card>
+
+  <Card title="USSD" icon="hashtag" href="/api-reference/ussd/ussd-session-webhook">
+    Receive USSD session events on your endpoint and respond to continue or end the session.
+  </Card>
+</Columns>
+
+## Get started
+
+<Steps>
+  <Step title="Request API access">
+    Email [contact@ruach.ng](mailto:contact@ruach.ng) with your business name, the services you need and your expected monthly volume, or use **Get API Key** at the top of this page.
+  </Step>
+  <Step title="Get your credentials">
+    Sign in to [app.notify.ng](https://app.notify.ng) to get your **Client ID** and **API key**. For email, use the SMTP username and password provided by Ruach.
+  </Step>
+  <Step title="Set up your sender">
+    Register an approved **sender ID** for SMS, or an active **WhatsApp connector** with approved templates for WhatsApp.
+  </Step>
+  <Step title="Make your first request">
+    Use the quickstart below, then explore the full reference for your product.
+  </Step>
+</Steps>
+
+## Quickstart
+
+All HTTP APIs use the base URL `https://app.notify.ng`. Each product authenticates differently, as shown below.
+
+<Tabs>
+  <Tab title="SMS">
+    Send your credentials in the request body. See [SMS authentication](/api-reference/authentication).
+
+    ```bash
+    curl -X POST "https://app.notify.ng/api/v2/SendSMS" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "ApiKey": "YOUR_API_KEY",
+        "ClientId": "YOUR_CLIENT_ID",
+        "SenderId": "YOUR_SENDER_ID",
+        "Message": "Hello from Ruach",
+        "MobileNumbers": "2348012345678"
+      }'
+    ```
+  </Tab>
+  <Tab title="WhatsApp">
+    Use HTTP Basic authentication with your client ID as the username and your API key as the password. See [WhatsApp authentication](/whatsapp/authentication).
+
+    ```bash
+    curl --request POST \
+      --url "https://app.notify.ng/api/whatsapp/v1/Send" \
+      --user "$CLIENT_ID:$API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
+        "SenderNumber": "YOUR_WHATSAPP_NUMBER",
+        "MetaTemplateId": "YOUR_TEMPLATE_ID",
+        "BulkPayload": {
+          "RecieverNumber": "2348012345678"
+        }
+      }'
+    ```
+  </Tab>
+  <Tab title="Email">
+    Connect to `delivery.emailpnl.com` on port 587 with STARTTLS, using your SMTP username and password. See [Send email](/smtp/outgoing-mail).
+
+    ```javascript
+    import nodemailer from "nodemailer";
+    
+    const transporter = nodemailer.createTransport({
+      host: "delivery.emailpnl.com",
+      port: 587,
+      secure: false,
+      auth: { user: "SMTP_USERNAME", pass: "SMTP_PASSWORD" },
+    });
+    
+    await transporter.sendMail({
+      from: "Sender Name <sender@yourdomain.com>",
+      to: "recipient@example.com",
+      subject: "Test message",
+      text: "Hello from Ruach",
+    });
+    ```
+  </Tab>
+</Tabs>
+
+## Platform features
+
+<Columns cols={2}>
+  <Card title="Delivery reports" icon="chart-line" href="/api-reference/webhooks/delivery-reports">
+    Receive SMS delivery status updates on your own webhook.
+  </Card>
+
+  <Card title="WhatsApp SMS fallback" icon="arrows-rotate" href="/whatsapp/sms-fallback">
+    Automatically resend failed WhatsApp messages to the same recipient as SMS.
+  </Card>
+
+  <Card title="Dashboard walkthrough" icon="table-columns" href="/dashboard-walkthrough">
+    Send and schedule SMS campaigns from the dashboard without writing code.
+  </Card>
+
+  <Card title="WHMCS integration" icon="puzzle-piece" href="/whmcs-sms">
+    Send SMS notifications from your WHMCS installation.
+  </Card>
+</Columns>
+
+## More from Ruach
+
+These services are available today without public API documentation. Contact our sales team to get set up.
+
+<Columns cols={2}>
+  <Card title="Ruach Voice" icon="phone" href="https://ruachnet.com/contact">
+    SIP trunking, cloud PBX, call centre and international voice. **Contact sales →**
+  </Card>
+
+  <Card title="Ruach Verify" icon="shield-check" href="https://ruachnet.com/contact">
+    OTP, two-factor authentication, Flash Call and verification APIs. **Contact sales →**
+  </Card>
+
+  <Card title="Ruach Reach" icon="hashtag" href="https://ruachnet.com/contact">
+    DID numbers, 0800 toll-free, 0700 service and vanity numbers. **Contact sales →**
+  </Card>
+
+  <Card title="Ruach Link" icon="network-wired" href="https://ruachnet.com/contact">
+    Wholesale SMS and voice, international routing, SMPP and interconnect. **Contact sales →**
+  </Card>
+
+  <Card title="Ruach Flow" icon="diagram-project" href="https://ruachnet.com/contact">
+    Two-way SMS, short codes and USSD menu and flow builder. **Contact sales →**
+  </Card>
+
+  <Card title="Ruach Engage" icon="bullhorn" href="https://ruachnet.com/contact">
+    Viber, RCS, campaigns and alerts alongside SMS and WhatsApp. **Contact sales →**
+  </Card>
+</Columns>
+
+## Help
+
+<Columns cols={3}>
+  <Card title="Contact support" icon="headset" href="mailto:support@ruach.ng">
+    Email [support@ruach.ng](mailto:support@ruach.ng) with your client ID and the request time. Never send your API key.
+  </Card>
+
+  <Card title="SMS error codes" icon="triangle-exclamation" href="/api-reference/error-codes">
+    Status codes returned by the SMS API.
+  </Card>
+
+  <Card title="WhatsApp error codes" icon="triangle-exclamation" href="/whatsapp/error-codes">
+    Status codes returned by the WhatsApp API.
+  </Card>
+</Columns>
+
+<Note>
+  Ruach Networks Infrastructure Limited was formerly Netvox Networks Infrastructure Limited.
+</Note>
