@@ -13,25 +13,55 @@
       {
         "tab": "Getting Started",
         "pages": [
-          "index",
           {
-            "group": "SMS API",
+            "group": "Getting Started",
+            "icon": "rocket",
             "pages": [
-              "sms"
+              "index"
             ]
           },
           {
-            "group": "WhatsApp API",
+            "group": "SMS",
             "pages": [
+              "sms",
               "whatsapp/index",
-              "whatsapp/authentication"
+              "whatsapp/authentication",
+              "api-reference/sms/send-sms-post",
+              "api-reference/webhooks/delivery-reports",
+              "api-reference/error-codes"
+            ],
+            "icon": "message"
+          },
+          {
+            "group": "WhatsApp",
+            "icon": "whatsapp",
+            "pages": [
+              "whatsapp/messages/send-bulk",
+              "whatsapp/sms-fallback",
+              "whatsapp/error-codes"
             ]
           },
           {
-            "group": "SMTP Email",
+            "group": "Email (SMTP)",
             "pages": [
               "smtp/index",
               "smtp/outgoing-mail"
+            ],
+            "icon": "envelope"
+          },
+          {
+            "group": "USSD",
+            "icon": "hashtag",
+            "pages": [
+              "api-reference/ussd/ussd-session-webhook"
+            ]
+          },
+          {
+            "group": "Platform",
+            "icon": "layer-group",
+            "pages": [
+              "dashboard-walkthrough",
+              "whmcs-sms"
             ]
           }
         ]
@@ -57,7 +87,6 @@
               "api-reference/sms/get-sent-messages",
               "api-reference/sms/get-message-status",
               "api-reference/sms/send-sms-get",
-              "api-reference/sms/send-sms-post",
               "api-reference/sms/send-bulk-sms-get",
               "api-reference/sms/send-bulk-sms-post"
             ]
@@ -92,15 +121,11 @@
           },
           {
             "group": "Webhooks",
-            "pages": [
-              "api-reference/webhooks/delivery-reports",
-              "api-reference/ussd/ussd-session-webhook"
-            ]
+            "pages": []
           },
           {
             "group": "Error Handling",
             "pages": [
-              "api-reference/error-codes",
               "api-reference/standard-smpp-error-code-list"
             ]
           }
@@ -132,7 +157,6 @@
           {
             "group": "Send Messages",
             "pages": [
-              "whatsapp/messages/send-bulk",
               "whatsapp/messages/send-custom",
               "whatsapp/messages/media-and-location",
               "whatsapp/messages/carousel"
@@ -140,15 +164,11 @@
           },
           {
             "group": "Delivery & Fallback",
-            "pages": [
-              "whatsapp/sms-fallback"
-            ]
+            "pages": []
           },
           {
             "group": "Errors",
-            "pages": [
-              "whatsapp/error-codes"
-            ]
+            "pages": []
           }
         ]
       },
@@ -157,24 +177,19 @@
         "groups": [
           {
             "group": "Dashboard Walkthrough",
-            "pages": [
-              "dashboard-walkthrough"
-            ]
+            "pages": []
           }
         ]
       },
       {
-        "tab": "Integrations",
-        "pages": [
-          "whmcs-sms"
-        ]
+        "tab": "Integrations"
       }
     ],
     "global": {
       "anchors": [
         {
           "anchor": "Support",
-          "href": "mailto:support@ruach.ng",
+          "href": "mailto:support@ruachnet.com",
           "icon": "headset"
         }
       ]
@@ -188,13 +203,13 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@ruach.ng"
+        "href": "mailto:support@ruachnet.com"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Get API Key",
-      "href": "mailto:contact@ruach.ng?subject=API%20Key%20Request&body=Hello%20Ruach%20Support%20Team%2C%0A%0AI%20would%20like%20to%20request%20an%20API%20key%20to%20access%20the%20Notify.ng%20API.%0A%0APlease%20find%20my%20details%20below%3A%0A%0ABusiness%20/%20Account%20Name%3A%0ARegistered%20Email%3A%0APhone%20Number%3A%0AService%28s%29%20Required%20%28SMS%20/%20Email%20/%20Voice%29%3A%0AEstimated%20Monthly%20Volume%3A%0AIntended%20Use%20Case%3A%0A%0AThank%20you."
+      "href": "mailto:contact@ruachnet.com?subject=API%20Key%20Request&body=Hello%20Ruach%20Support%20Team%2C%0A%0AI%20would%20like%20to%20request%20an%20API%20key%20to%20access%20the%20Notify.ng%20API.%0A%0APlease%20find%20my%20details%20below%3A%0A%0ABusiness%20/%20Account%20Name%3A%0ARegistered%20Email%3A%0APhone%20Number%3A%0AService%28s%29%20Required%20%28SMS%20/%20Email%20/%20Voice%29%3A%0AEstimated%20Monthly%20Volume%3A%0AIntended%20Use%20Case%3A%0A%0AThank%20you."
     }
   },
   "contextual": {
